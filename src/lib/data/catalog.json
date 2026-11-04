@@ -327,6 +327,40 @@
       "whatsappProductName": "לוכד חלומות של סבתא"
     },
     {
+      "id": "picture-modern-nostalgia",
+      "slug": "modern-nostalgia",
+      "categorySlug": "picture",
+      "title": "נוסטלגיה מודרנית",
+      "shortDescription": "תמונה רומנטית תמונת בד של מפית ממש נוסטלגית על רקע בד ג׳ינס שמאז המצאתו לא נעלם מהעולם. מסגרת ישנה עם זכוכית, צבועה בלקה משי מט, שארית בד ומפית.תליה- צמה מחוט כותנה.",
+      "fullDescription": "תמונה רומנטית תמונת בד של מפית ממש נוסטלגית על רקע בד ג׳ינס שמאז המצאתו לא נעלם מהעולם. מסגרת ישנה עם זכוכית, צבועה בלקה משי מט, שארית בד ומפית.תליה- צמה מחוט כותנה.",
+      "price": 210,
+      "salePrice": null,
+      "dimensions": "27/31.5 ס\"מ",
+      "images": [
+        {
+          "src": "/images/products/picture/modern-nostalgia/01.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "נוסטלגיה מודרנית – תמונה 1"
+        },
+        {
+          "src": "/images/products/picture/modern-nostalgia/02.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "נוסטלגיה מודרנית – תמונה 2"
+        },
+        {
+          "src": "/images/products/picture/modern-nostalgia/03.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "נוסטלגיה מודרנית – תמונה 3"
+        }
+      ],
+      "coverImage": "/images/products/picture/modern-nostalgia/01.webp",
+      "featured": false,
+      "whatsappProductName": "נוסטלגיה מודרנית"
+    },
+    {
       "id": "picture-white-set-with-blue-dots",
       "slug": "white-set-with-blue-dots",
       "categorySlug": "picture",
@@ -423,6 +457,46 @@
       "coverImage": "/images/products/picture/small-leaf-and-falcon-dots/01.webp",
       "featured": false,
       "whatsappProductName": "סבתא הדור הבא"
+    },
+    {
+      "id": "original-painting-gummies-for-the-advanced",
+      "slug": "gummies-for-the-advanced",
+      "categorySlug": "original-painting",
+      "title": "הגומינים למתקדמים",
+      "shortDescription": "זהו פופארט לאמיצים בצבעים עם נוכחות מרשימה. מכסה של קופסת עץ שעליו מתחתי בד קנבס. ציור בצבע אקריל. תליה- פשוט להניח על מסמר.",
+      "fullDescription": "זהו פופארט לאמיצים בצבעים עם נוכחות מרשימה. מכסה של קופסת עץ שעליו מתחתי בד קנבס. ציור בצבע אקריל. תליה- פשוט להניח על מסמר.",
+      "price": 240,
+      "salePrice": null,
+      "dimensions": "24/34.5 ס\"מ",
+      "images": [
+        {
+          "src": "/images/products/original-painting/gummies-for-the-advanced/01.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "הגומינים למתקדמים – תמונה 1"
+        },
+        {
+          "src": "/images/products/original-painting/gummies-for-the-advanced/02.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "הגומינים למתקדמים – תמונה 2"
+        },
+        {
+          "src": "/images/products/original-painting/gummies-for-the-advanced/03.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "הגומינים למתקדמים – תמונה 3"
+        },
+        {
+          "src": "/images/products/original-painting/gummies-for-the-advanced/04.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "הגומינים למתקדמים – תמונה 4"
+        }
+      ],
+      "coverImage": "/images/products/original-painting/gummies-for-the-advanced/01.webp",
+      "featured": false,
+      "whatsappProductName": "הגומינים למתקדמים"
     },
     {
       "id": "original-painting-blue-red-couple",
@@ -685,6 +759,40 @@
       "coverImage": "/images/products/framed-sign/coffe-break/01.webp",
       "featured": false,
       "whatsappProductName": "הפסקת קפה"
+    },
+    {
+      "id": "framed-sign-take-a-breath",
+      "slug": "take-a-breath",
+      "categorySlug": "framed-sign",
+      "title": "לקחת נשימה",
+      "shortDescription": "משהו שמתאים לכל חדר ומזכיר לנו כמה חשוב לנשום ולהקשיב ולגוף שלנו. שלישית תמונות ישנה. התמונות הישנות הוחלפו בכיתוב על בד, פונט מומצא. תליה- צמה מחוט כותנה.",
+      "fullDescription": "משהו שמתאים לכל חדר ומזכיר לנו כמה חשוב לנשום ולהקשיב ולגוף שלנו. שלישית תמונות ישנה. התמונות הישנות הוחלפו בכיתוב על בד, פונט מומצא. תליה- צמה מחוט כותנה.",
+      "price": 210,
+      "salePrice": null,
+      "dimensions": "23/45.5 ס\"מ",
+      "images": [
+        {
+          "src": "/images/products/framed-sign/take-a-breath/01.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "לקחת נשימה – תמונה 1"
+        },
+        {
+          "src": "/images/products/framed-sign/take-a-breath/02.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "לקחת נשימה – תמונה 2"
+        },
+        {
+          "src": "/images/products/framed-sign/take-a-breath/03.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "לקחת נשימה – תמונה 3"
+        }
+      ],
+      "coverImage": "/images/products/framed-sign/take-a-breath/01.webp",
+      "featured": false,
+      "whatsappProductName": "לקחת נשימה"
     },
     {
       "id": "framed-sign-making-happy-memories",
