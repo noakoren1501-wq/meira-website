@@ -157,16 +157,22 @@ async function main() {
         });
       }
 
+      // coverImage is hand-curated (a clean white-background shot rather than always the first file),
+      // so keep the prior choice as long as that image still exists.
+      const priorProduct = existingProductsById.get(productId);
+      const coverSrc = images.some((image) => image.src === priorProduct?.coverImage)
+        ? priorProduct.coverImage
+        : images[0].src;
+
       // Pre-render a PNG copy of the cover image for opengraph-image.tsx: the OG image
       // route runs inside the Next.js server process, where calling sharp directly
       // crashes it (conflicts with Next's own bundled sharp) — so conversion must
       // happen here, at generation time, in this standalone script instead.
-      await sharp(path.join(outDir, "01.webp"))
+      await sharp(path.join(outDir, path.basename(coverSrc)))
         .resize(480, 480, { fit: "contain", background: "#e4e4e2" })
         .png()
         .toFile(path.join(outDir, "og.png"));
 
-      const priorProduct = existingProductsById.get(productId);
       const product = {
         id: productId,
         slug: productSlug,
@@ -178,14 +184,14 @@ async function main() {
         salePrice: priorProduct?.salePrice ?? null,
         dimensions: priorProduct?.dimensions ?? PLACEHOLDERS.dimensions,
         images,
-        coverImage: images[0].src,
+        coverImage: coverSrc,
         featured: priorProduct?.featured ?? false,
         whatsappProductName: priorProduct?.whatsappProductName ?? productTitle,
         ...(priorProduct?.naturalAspectRatio !== undefined && { naturalAspectRatio: priorProduct.naturalAspectRatio }),
       };
       products.push(product);
 
-      if (!categoryCoverImage) categoryCoverImage = images[0].src;
+      if (!categoryCoverImage) categoryCoverImage = coverSrc;
     }
 
     const priorCategory = existingCategoriesById.get(categoryId);
