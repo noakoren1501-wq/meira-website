@@ -30,7 +30,7 @@ export const siteConfig: SiteConfig = {
     defaultTitle: "מאירה קורן – אחד יחיד ומיוחד | שלטי עץ ויצירות בעבודת יד",
     defaultDescription:
       "מאירה קורן – אחד יחיד ומיוחד. קטלוג יצירות בעבודת יד: שלטי עץ, שלטים ממוסגרים, תמונות וציורים מקוריים.",
-    // Live production domain. Update here (and in Google Search Console) if a custom domain is connected.
-    siteUrl: "https://meira-website.vercel.app",
+    // Primary production domain (drives sitemap, robots, canonical URLs and structured data).
+    siteUrl: "https://www.mkl-designer.com",
   },
 };
