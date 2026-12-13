@@ -92,6 +92,10 @@ export function MobileNav({
           </div>
         </div>
 
+        <Link href="/articles" onClick={close} className="text-2xl font-light text-brand-black">
+          מאמרים
+        </Link>
+
         <Link href="/contact" onClick={close} className="text-2xl font-light text-brand-black">
           צור קשר
         </Link>

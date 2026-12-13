@@ -25,6 +25,12 @@ export function Header({ categories }: { categories: Category[] }) {
           </Link>
           <CategoriesDropdown categories={categories} />
           <Link
+            href="/articles"
+            className="text-sm font-medium tracking-wide text-brand-black transition-opacity hover:opacity-60"
+          >
+            מאמרים
+          </Link>
+          <Link
             href="/contact"
             className="text-sm font-medium tracking-wide text-brand-black transition-opacity hover:opacity-60"
           >

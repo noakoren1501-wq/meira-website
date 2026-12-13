@@ -1,7 +1,7 @@
 import { siteConfig } from "@/lib/data/site-config";
 import { getEffectivePrice } from "@/lib/catalog";
 import type { BreadcrumbItem } from "@/components/shared/Breadcrumbs";
-import type { Category, Product } from "@/lib/types";
+import type { Article, Category, Product } from "@/lib/types";
 
 export function absoluteUrl(path: string): string {
   return `${siteConfig.seo.siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
@@ -32,6 +32,21 @@ export function buildSiteJsonLd() {
         description: siteConfig.seo.defaultDescription,
       },
     ],
+  };
+}
+
+export function buildArticleJsonLd(article: Article) {
+  const url = absoluteUrl(`/articles/${encodeURIComponent(article.slug)}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    inLanguage: "he-IL",
+    mainEntityOfPage: url,
+    url,
+    author: { "@type": "Person", name: siteConfig.siteName },
+    publisher: { "@id": absoluteUrl("/#organization") },
   };
 }
 

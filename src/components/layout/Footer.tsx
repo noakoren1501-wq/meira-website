@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/shared/Container";
 import { WhatsAppIcon } from "@/components/shared/icons";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -16,6 +17,9 @@ export function Footer() {
           <WhatsAppIcon className="h-4 w-4" />
           וואטסאפ
         </a>
+        <Link href="/articles" className="transition-opacity hover:opacity-60">
+          מאמרים
+        </Link>
         <a
           href={siteConfig.termsPdfPath}
           target="_blank"

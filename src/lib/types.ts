@@ -63,3 +63,29 @@ export interface SiteConfig {
     siteUrl: string;
   };
 }
+
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface ArticleLink {
+  label: string;
+  href: string;
+}
+
+export interface Article {
+  /** Hebrew URL slug, e.g. "שלטים-מעוצבים-לבית" (percent-encoded when used in a URL). */
+  slug: string;
+  /** On-page H1. */
+  title: string;
+  /** Target search phrase. */
+  keyword: string;
+  /** <title> tag, shown as-is (already includes the site name). */
+  seoTitle: string;
+  /** Meta description, also used as the card excerpt on the articles page. */
+  description: string;
+  sections: ArticleSection[];
+  /** "להמשך השראה" internal links shown at the end of the article. */
+  relatedLinks: ArticleLink[];
+}
