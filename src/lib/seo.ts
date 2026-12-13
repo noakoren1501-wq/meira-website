@@ -35,7 +35,7 @@ export function buildSiteJsonLd() {
   };
 }
 
-export function buildArticleJsonLd(article: Article) {
+export function buildArticleJsonLd(article: Article, imageUrls: string[] = []) {
   const url = absoluteUrl(`/articles/${encodeURIComponent(article.slug)}`);
   return {
     "@context": "https://schema.org",
@@ -43,6 +43,7 @@ export function buildArticleJsonLd(article: Article) {
     headline: article.title,
     description: article.description,
     inLanguage: "he-IL",
+    ...(imageUrls.length > 0 && { image: imageUrls.map(absoluteUrl) }),
     mainEntityOfPage: url,
     url,
     author: { "@type": "Person", name: siteConfig.siteName },

@@ -5,8 +5,21 @@ import { Container } from "@/components/shared/Container";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { ChevronIcon } from "@/components/shared/icons";
+import { ArticleProductFigure } from "@/components/articles/ArticleProductFigure";
+import { getAllProducts, getCategoryBySlug } from "@/lib/catalog";
 import { articlePath, getAllArticles, getArticleBySlug, safeDecodeSlug } from "@/lib/data/articles";
+import type { Article } from "@/lib/types";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+
+// Resolve each section's featured product (skipping any id that is no longer in the catalog).
+function getArticleProducts(article: Article) {
+  const products = getAllProducts();
+  return article.sections.map((section) => {
+    const product = section.productId ? products.find((item) => item.id === section.productId) : undefined;
+    const category = product ? getCategoryBySlug(product.categorySlug) : undefined;
+    return product && category ? { product, category } : null;
+  });
+}
 
 export function generateStaticParams() {
   return getAllArticles().map((article) => ({ slug: article.slug }));
@@ -16,6 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = getArticleBySlug(safeDecodeSlug(slug));
   if (!article) return {};
+  const firstProduct = getArticleProducts(article).find(Boolean)?.product;
+  const coverImage = firstProduct?.images.find((image) => image.src === firstProduct.coverImage);
   return {
     title: { absolute: article.seoTitle },
     description: article.description,
@@ -25,6 +40,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: article.description,
       type: "article",
       url: articlePath(article.slug),
+      ...(firstProduct && coverImage && {
+        images: [{ url: coverImage.src, width: coverImage.width, height: coverImage.height, alt: firstProduct.title }],
+      }),
     },
   };
 }
@@ -34,6 +52,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const article = getArticleBySlug(safeDecodeSlug(slug));
   if (!article) notFound();
 
+  const sectionProducts = getArticleProducts(article);
   const otherArticles = getAllArticles().filter((other) => other.slug !== article.slug);
 
   const breadcrumbItems = [
@@ -44,7 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <Container className="py-16 sm:py-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildArticleJsonLd(article)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildArticleJsonLd(article, sectionProducts.flatMap((entry) => (entry ? [entry.product.coverImage] : [])))) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd(breadcrumbItems)) }}
@@ -59,7 +78,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </header>
 
         <div className="mt-12 space-y-12">
-          {article.sections.map((section) => (
+          {article.sections.map((section, index) => (
             <section key={section.heading}>
               <h2 className="text-2xl font-light tracking-tight text-brand-black">{section.heading}</h2>
               <div className="mt-4 space-y-5">
@@ -69,6 +88,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   </p>
                 ))}
               </div>
+              {sectionProducts[index] && (
+                <ArticleProductFigure product={sectionProducts[index].product} category={sectionProducts[index].category} />
+              )}
             </section>
           ))}
         </div>

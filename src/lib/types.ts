@@ -67,6 +67,8 @@ export interface SiteConfig {
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
+  /** Catalog product shown (as a link to its page) right after this section's text. */
+  productId?: string;
 }
 
 export interface ArticleLink {
