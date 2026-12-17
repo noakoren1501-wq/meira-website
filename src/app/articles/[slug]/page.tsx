@@ -99,7 +99,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <h2 id="related-links-heading" className="text-2xl font-light tracking-tight text-brand-black">
             להמשך השראה – קישורים ליצירות באתר
           </h2>
-          <p className="mt-3 text-base text-brand-gray-dark">מוזמנים להכיר את הקטגוריות והיצירות של מאירה קורן:</p>
+          <p className="mt-3 text-base text-brand-gray-dark">מוזמנים להכיר את הקטגוריות והיצירות שלי:</p>
           <ul className="mt-6 flex flex-wrap gap-3">
             {article.relatedLinks.map((link) => (
               <li key={link.href}>
