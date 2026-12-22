@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
   termsPdfPath: "/documents/terms-and-conditions.pdf",
 
   contact: {
-    email: "info@example.com",
+    email: "meira.kl.designer@gmail.com",
   },
 
   home: {

@@ -78,6 +78,18 @@ export default function ContactPage() {
               </FadeIn>
             ))}
           </div>
+          <FadeIn>
+            <p className="mt-12 text-center text-sm leading-relaxed text-brand-gray-dark sm:mt-14">
+              אפשר גם לכתוב לי במייל:{" "}
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                dir="ltr"
+                className="font-medium text-brand-black underline underline-offset-4 hover:text-brand-gray-dark"
+              >
+                {siteConfig.contact.email}
+              </a>
+            </p>
+          </FadeIn>
         </Container>
       </section>
     </>

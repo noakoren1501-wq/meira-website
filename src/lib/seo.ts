@@ -30,6 +30,13 @@ export function buildSiteJsonLd() {
         url: absoluteUrl("/"),
         logo: absoluteUrl("/icon.png"),
         description: siteConfig.seo.defaultDescription,
+        email: siteConfig.contact.email,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          email: siteConfig.contact.email,
+          availableLanguage: "Hebrew",
+        },
       },
     ],
   };
