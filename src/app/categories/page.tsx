@@ -7,6 +7,7 @@ import { getAllCategories, getProductCount } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "קטגוריות",
+  alternates: { canonical: "/categories" },
   description: "כל קטגוריות היצירות בעבודת יד של מאירה קורן — שלטי עץ, שלטים ממוסגרים, תמונות וציורים מקוריים.",
 };
 

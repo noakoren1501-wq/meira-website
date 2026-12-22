@@ -8,6 +8,9 @@ import { ProductNavigation } from "@/components/product/ProductNavigation";
 import { getAdjacentProducts, getAllProducts, getCategoryBySlug, getProductBySlug } from "@/lib/catalog";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 
+// Unknown product slugs must return a real 404 instead of a soft-404 page.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllProducts().map((product) => ({
     categorySlug: product.categorySlug,
@@ -23,11 +26,14 @@ export async function generateMetadata({
   const { categorySlug, productSlug } = await params;
   const product = getProductBySlug(categorySlug, productSlug);
   if (!product) return {};
+  const category = getCategoryBySlug(categorySlug);
+  const title = category ? `${product.title} – ${category.title} בעבודת יד` : product.title;
   return {
-    title: product.title,
+    title,
     description: product.shortDescription,
+    alternates: { canonical: `/${categorySlug}/${productSlug}` },
     openGraph: {
-      title: product.title,
+      title,
       description: product.shortDescription,
       // images intentionally omitted — opengraph-image.tsx generates a dedicated OG image per product
     },

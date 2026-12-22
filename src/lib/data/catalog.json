@@ -4,7 +4,7 @@
       "id": "picture",
       "slug": "picture",
       "title": "תמונה",
-      "description": "תיאור הקטגוריה בקרוב",
+      "description": "תמונות בעבודת יד על בד, במסגרות ישנות שקיבלו חיים חדשים. כל תמונה היא יצירה אחת יחידה ומיוחדת לקיר הבית.",
       "coverImage": "/images/products/picture/regular-frame-pants/02.webp",
       "featured": true
     },
@@ -12,7 +12,7 @@
       "id": "original-painting",
       "slug": "original-painting",
       "title": "ציור מקורי",
-      "description": "תיאור הקטגוריה בקרוב",
+      "description": "ציורים מקוריים בעבודת יד של מאירה קורן. כל ציור נולד פעם אחת בלבד, ולכן אין שני ציורים זהים.",
       "coverImage": "/images/products/original-painting/oats/02.webp",
       "featured": true
     },
@@ -20,7 +20,7 @@
       "id": "framed-sign",
       "slug": "framed-sign",
       "title": "שלט ממוסגר",
-      "description": "תיאור הקטגוריה בקרוב",
+      "description": "שלטים ממוסגרים בעבודת יד עם מסרים שמחים ומחבקים, מתאימים למטבח, לסלון ולמתנה אישית.",
       "coverImage": "/images/products/framed-sign/bakery-sign/02.webp",
       "featured": true
     },
@@ -28,7 +28,7 @@
       "id": "wooden-sign",
       "slug": "wooden-sign",
       "title": "שלט עץ",
-      "description": "תיאור הקטגוריה בקרוב",
+      "description": "שלטי עץ בעבודת יד עם כיתובים מיוחדים ומלאי חן: לבית, למטבח ולמתנה שנשארת. כל שלט נוצר באהבה, אחד יחיד ומיוחד.",
       "coverImage": "/images/products/wooden-sign/delicious-moments/02.webp",
       "featured": true
     }

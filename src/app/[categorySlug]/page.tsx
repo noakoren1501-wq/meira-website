@@ -5,6 +5,9 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CategoryProducts } from "@/components/catalog/CategoryProducts";
 import { getAllCategories, getCategoryBySlug, getPriceRange, getProductsByCategory } from "@/lib/catalog";
 
+// Unknown category slugs must return a real 404 instead of a soft-404 page.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllCategories().map((category) => ({ categorySlug: category.slug }));
 }
@@ -18,8 +21,9 @@ export async function generateMetadata({
   const category = getCategoryBySlug(categorySlug);
   if (!category) return {};
   return {
-    title: category.title,
+    title: `${category.title} בעבודת יד`,
     description: category.description,
+    alternates: { canonical: `/${category.slug}` },
   };
 }
 

@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/data/site-config";
 
 export const metadata: Metadata = {
   title: "צור קשר",
+  alternates: { canonical: "/contact" },
   description: "יצירת קשר עם מאירה קורן לגבי יצירות בעבודת יד — דרך וואטסאפ.",
 };
 
